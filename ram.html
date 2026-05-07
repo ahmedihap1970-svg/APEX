@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAM Fleet | APEX Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="brand-page" style="--brand-accent:#a40021;--brand-accent-glow:rgba(164,0,33,.35);">
+  <div id="cursor-dot"></div><div id="cursor-ring"></div>
+  <nav id="main-nav">
+    <a href="index.html" class="nav-logo" aria-label="APEX Motors Home"><div class="nav-logo-mark"><span>A</span></div><span class="nav-logo-text">APEX</span></a>
+    <ul class="nav-links" role="navigation" aria-label="Main navigation"><li><a href="index.html#brands">Brands</a></li><li><a href="index.html#featured">Featured</a></li><li><a href="#">Inventory</a></li><li><a href="#">About</a></li></ul>
+    <a href="#" class="nav-cta" role="button">Book Test Drive</a>
+    <div class="hamburger" id="hamburger" role="button" aria-label="Toggle menu" aria-expanded="false" tabindex="0"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation"><a href="index.html#brands" class="mob-link">Brands</a><a href="index.html#featured" class="mob-link">Featured</a><a href="#" class="mob-link">Inventory</a><a href="#" class="mob-link">About</a><a href="#" class="mob-link">Contact</a></div>
+
+  <section class="brand-hero"><div class="hero-content"><p class="section-tag">RAM Performance Utility</p><h1 class="brand-hero-title">RAM<br />TRX Dominion</h1><p class="brand-hero-sub">Aggressive off-road authority, supercharged torque, and luxury utility built to own every terrain.</p></div></section>
+  <section>
+    <p class="section-tag">Available Models</p><h2 class="section-title">Curated RAM Fleet</h2><p class="section-desc">Elite truck engineering with premium interior sophistication.</p>
+   <div class="fleet-grid">
+      
+      <!-- كارت RAM TRX -->
+      <article class="fleet-card">
+        <div class="fleet-image">
+          <img src="img/RAM TRX.JPG" alt="RAM TRX">
+        </div>
+        <div class="fleet-card-body">
+          <h3 class="fleet-model">RAM TRX</h3>
+          <p class="fleet-spec">6.2L Supercharged HEMI V8 · 702 HP · High-Performance 4x4</p>
+          <a href="#" class="fleet-btn">View Details</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="nav-logo" aria-label="APEX Motors"><div class="nav-logo-mark"><span>A</span></div><span class="nav-logo-text">APEX Motors</span></a><p class="tagline">Baghdad's most prestigious automotive destination. Where performance meets elegance, every single day.</p></div>
+      <div class="footer-links-group"><h4>Brands</h4><ul><li><a href="bmw.html">BMW Collection</a></li><li><a href="mercedes.html">Mercedes-Benz</a></li><li><a href="dodge.html">Dodge</a></li><li><a href="ram.html">RAM Trucks</a></li></ul></div>
+      <div class="footer-links-group"><h4>Showroom</h4><ul><li><a href="#">Book Test Drive</a></li><li><a href="#">Financing</a></li><li><a href="#">Service Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+      <div class="footer-links-group"><h4>Company</h4><ul><li><a href="#">About APEX</a></li><li><a href="#">Our Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 APEX Motors. All rights reserved. Baghdad, Iraq.</p><div class="footer-social" aria-label="Social media links"><a href="#" class="social-dot" aria-label="Instagram">In</a><a href="#" class="social-dot" aria-label="Facebook">Fb</a><a href="#" class="social-dot" aria-label="Twitter / X">X</a><a href="#" class="social-dot" aria-label="YouTube">Yt</a></div></div>
+  </footer>
+  <script src="main.js"></script>
+  <!-- نافذة عرض تفاصيل السيارة (Modal) -->
+  <div id="carModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="close-btn">&times;</button>
+      <div class="modal-content">
+        <!-- قسم الصور -->
+        <div class="modal-gallery">
+          <div class="main-image-container">
+            <img id="mainView" src="" alt="Main Car View">
+          </div>
+          <div class="thumb-track" id="thumbTrack">
+            <!-- الصور المصغرة راح تنضاف هنا تلقائياً عن طريق الجافاسكربت -->
+          </div>
+        </div>
+        <!-- قسم المعلومات -->
+        <div class="modal-details">
+          <h2 id="modalCarName">Car Name</h2>
+          <p id="modalCarSpecs">Car Specs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

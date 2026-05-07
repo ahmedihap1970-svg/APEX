@@ -1,0 +1,635 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES — Design Tokens
+============================================================ */
+:root {
+  --bg:           #0a0a0a;
+  --surface:      #111111;
+  --card:         #161616;
+  --border:       rgba(255,255,255,0.07);
+  --white:        #ffffff;
+  --muted:        rgba(255,255,255,0.45);
+  --accent:       #e8001d;         /* sporty red */
+  --accent-glow:  rgba(232,0,29,0.35);
+  --accent-soft:  rgba(232,0,29,0.12);
+  --gold:         #c9a84c;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { 
+  scroll-behavior: smooth; 
+  width: 100%; 
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none; 
+  width: 100%; 
+}
+
+img { display: block; max-width: 100%; }
+a   { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   CUSTOM CURSOR
+============================================================ */
+#cursor-dot, #cursor-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+#cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  top: 0; left: 0;
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(232,0,29,0.6);
+  top: 0; left: 0;
+  transition: width 0.25s var(--ease-out),
+              height 0.25s var(--ease-out),
+              border-color 0.25s,
+              opacity 0.3s;
+}
+body.hovering #cursor-ring {
+  width: 56px; height: 56px;
+  border-color: var(--accent);
+}
+
+/* ============================================================
+   NOISE OVERLAY — cinematic grain
+============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.6;
+}
+
+/* ============================================================
+   NAV
+============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s;
+  width: 100%; 
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.82);
+  backdrop-filter: blur(18px);
+  padding: 14px 5%;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo-mark {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nav-logo-mark span { font-family: var(--font-display); font-size: 15px; color: #fff; letter-spacing: 0.04em; }
+.nav-logo-text { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.1em; color: var(--white); }
+
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); position: relative; transition: color 0.25s; }
+.nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s var(--ease-out); }
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 10px 24px; border: 1px solid var(--accent); color: var(--accent); border-radius: 2px; transition: background 0.25s, color 0.25s; }
+.nav-cta:hover { background: var(--accent); color: #fff; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: transform 0.35s var(--ease-out), opacity 0.25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu { display: none; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(24px); z-index: 99; align-items: center; justify-content: center; gap: 36px; opacity: 0; transform: translateY(-20px); pointer-events: none; transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out); }
+.mobile-menu.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+.mobile-menu a { font-family: var(--font-display); font-size: clamp(36px, 8vw, 64px); letter-spacing: 0.06em; color: var(--muted); transition: color 0.25s; }
+.mobile-menu a:hover { color: var(--white); }
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-video-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(10,10,10,0.55) 70%, rgba(10,10,10,0.95) 100%),
+              repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.018) 80px),
+              repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.018) 80px),
+              linear-gradient(135deg, #0a0a0a 0%, #160a0a 35%, #0a0a12 65%, #0a0a0a 100%);
+  z-index: 0;
+}
+.hero-video-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+  pointer-events: none;
+}
+
+.hero-glow-1, .hero-glow-2 { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 1; animation: floatGlow 8s ease-in-out infinite alternate; }
+.hero-glow-1 { width: 600px; height: 400px; background: rgba(232,0,29,0.12); bottom: -100px; right: -100px; }
+.hero-glow-2 { width: 400px; height: 300px; background: rgba(201,168,76,0.06); top: 100px; left: -80px; animation-delay: -4s; }
+
+.hero-content { position: relative; z-index: 10; text-align: center; padding: 0 5%; max-width: 960px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s var(--ease-out) 0.3s forwards; }
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); opacity: 0.6; }
+.hero-headline { font-family: var(--font-display); font-size: clamp(64px, 11vw, 148px); line-height: 0.9; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 28px; opacity: 0; transform: translateY(30px); animation: fadeUp 1s var(--ease-out) 0.5s forwards; }
+.hero-headline em { font-style: normal; -webkit-text-stroke: 1px rgba(255,255,255,0.25); color: transparent; display: block; }
+.hero-sub { font-size: clamp(13px, 1.5vw, 16px); font-weight: 300; color: var(--muted); max-width: 440px; margin: 0 auto 44px; line-height: 1.75; opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s var(--ease-out) 0.7s forwards; }
+
+.hero-actions { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s var(--ease-out) 0.9s forwards; }
+.btn-primary { position: relative; display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: 18px 40px; background: var(--accent); color: #fff; border: none; border-radius: 2px; cursor: pointer; overflow: hidden; transition: box-shadow 0.35s var(--ease-out), transform 0.25s var(--ease-out); }
+.btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%); opacity: 0; transition: opacity 0.35s; }
+.btn-primary::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); transition: left 0.6s var(--ease-out); }
+.btn-primary:hover { box-shadow: 0 0 48px var(--accent-glow), 0 0 12px rgba(232,0,29,0.3); transform: translateY(-2px); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover::after { left: 160%; }
+.btn-primary .arrow { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.2); border-radius: 50%; font-size: 9px; transition: transform 0.3s var(--ease-out); }
+.btn-primary:hover .arrow { transform: translateX(4px); }
+
+.btn-ghost { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); transition: color 0.25s; }
+.btn-ghost .line { width: 24px; height: 1px; background: var(--muted); transition: width 0.3s var(--ease-out), background 0.25s; }
+.btn-ghost:hover { color: var(--white); }
+.btn-ghost:hover .line { width: 40px; background: var(--white); }
+
+.scroll-indicator { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeIn 1s ease 1.4s forwards; }
+.scroll-indicator p { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.scroll-track { width: 1px; height: 50px; background: var(--border); position: relative; overflow: hidden; }
+.scroll-track::after { content: ''; position: absolute; top: -100%; left: 0; width: 1px; height: 50%; background: var(--accent); animation: scrollLine 2s ease-in-out infinite; }
+
+/* ============================================================
+   MARQUEE STRIP
+============================================================ */
+.marquee-strip {
+  width: 100%;
+  overflow: hidden;
+  background: var(--accent);
+  padding: 13px 0;
+  position: relative;
+  z-index: 5;
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  width: max-content; 
+  animation: marquee 28s linear infinite;
+}
+.marquee-track span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0 40px;
+  white-space: nowrap;
+}
+.marquee-track span.sep {
+  color: rgba(255, 255, 255, 0.4);
+  padding: 0;
+  font-size: 10px;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   SECTION SHARED
+============================================================ */
+section { 
+  width: 100%; 
+  padding: 110px 5%; 
+}
+
+.section-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.section-tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+.section-title { font-family: var(--font-display); font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; }
+.section-desc { font-size: 14px; font-weight: 300; color: var(--muted); max-width: 480px; line-height: 1.8; }
+
+/* ============================================================
+   BRANDS SECTION
+============================================================ */
+#brands { padding-top: 80px; padding-bottom: 140px; }
+.brands-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 64px; flex-wrap: wrap; }
+.brands-header-left { flex: 1; min-width: 280px; }
+.brands-view-all { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); transition: color 0.25s, gap 0.3s var(--ease-out); white-space: nowrap; align-self: flex-end; margin-bottom: 4px; }
+.brands-view-all:hover { color: var(--white); gap: 18px; }
+.brands-view-all:hover svg { transform: translateX(4px); }
+
+.brands-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.brand-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; aspect-ratio: 3/4; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; opacity: 0; transform: translateY(40px); transition: transform 0.55s var(--ease-out), border-color 0.4s, box-shadow 0.5s var(--ease-out), opacity 0.55s var(--ease-out); }
+.brand-card.revealed { opacity: 1; transform: translateY(0); }
+
+.brand-card::before { content: ''; position: absolute; inset: 0; transition: opacity 0.5s; z-index: 0; }
+.brand-card[data-brand="bmw"]::before { background: radial-gradient(circle at 60% 40%, rgba(0, 100, 220, 0.18) 0%, transparent 60%), linear-gradient(180deg, #0d0d14 0%, #0a0a0a 100%); }
+.brand-card[data-brand="mercedes"]::before { background: radial-gradient(circle at 50% 40%, rgba(180, 180, 180, 0.1) 0%, transparent 60%), linear-gradient(180deg, #101010 0%, #0a0a0a 100%); }
+.brand-card[data-brand="dodge"]::before { background: radial-gradient(circle at 40% 35%, rgba(232, 0, 29, 0.18) 0%, transparent 60%), linear-gradient(180deg, #140a0a 0%, #0a0a0a 100%); }
+.brand-card[data-brand="ram"]::before { background: radial-gradient(circle at 55% 35%, rgba(232, 0, 29, 0.12) 0%, transparent 60%), linear-gradient(180deg, #120c0a 0%, #0a0a0a 100%); }
+
+.brand-card::after { content: ''; position: absolute; inset: 0; opacity: 0; z-index: 1; transition: opacity 0.5s; }
+.brand-card[data-brand="bmw"]::after { background: radial-gradient(ellipse at 60% 30%, rgba(0,100,220,0.15), transparent 70%); }
+.brand-card[data-brand="mercedes"]::after { background: radial-gradient(ellipse at 50% 30%, rgba(200,200,200,0.08), transparent 70%); }
+.brand-card[data-brand="dodge"]::after { background: radial-gradient(ellipse at 40% 30%, rgba(232,0,29,0.18), transparent 70%); }
+.brand-card[data-brand="ram"]::after { background: radial-gradient(ellipse at 55% 30%, rgba(232,0,29,0.14), transparent 70%); }
+
+.brand-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.15); }
+.brand-card[data-brand="dodge"]:hover, .brand-card[data-brand="ram"]:hover { box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 60px var(--accent-glow), 0 0 0 1px rgba(232,0,29,0.3); border-color: rgba(232,0,29,0.35); }
+.brand-card[data-brand="bmw"]:hover { box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 60px rgba(0,100,220,0.2), 0 0 0 1px rgba(0,100,220,0.3); border-color: rgba(0,100,220,0.3); }
+.brand-card:hover::after { opacity: 1; }
+
+.card-top-stripe { position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 5; transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out); }
+.brand-card:hover .card-top-stripe { transform: scaleX(1); }
+.brand-card[data-brand="bmw"] .card-top-stripe { background: linear-gradient(90deg, #0055b3, #00a6ff); }
+.brand-card[data-brand="mercedes"] .card-top-stripe { background: linear-gradient(90deg, #888, #ddd); }
+.brand-card[data-brand="dodge"] .card-top-stripe { background: linear-gradient(90deg, var(--accent), #ff6b6b); }
+.brand-card[data-brand="ram"] .card-top-stripe { background: linear-gradient(90deg, var(--accent), #c5001a); }
+
+.card-logo-area { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: center; height: 55%; z-index: 3; }
+.brand-logo-svg { width: 90px; height: 90px; opacity: 0.55; filter: drop-shadow(0 0 20px rgba(255,255,255,0)); transition: opacity 0.4s, filter 0.4s, transform 0.4s var(--ease-out); }
+.brand-card:hover .brand-logo-svg { opacity: 0.95; filter: drop-shadow(0 0 24px rgba(255,255,255,0.2)); transform: translateY(-6px) scale(1.05); }
+
+.card-gradient { position: absolute; bottom: 0; left: 0; right: 0; height: 55%; background: linear-gradient(to top, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.6) 60%, transparent 100%); z-index: 2; }
+.card-body { position: relative; z-index: 4; padding: 24px 22px 26px; }
+.card-brand-label { font-size: 10px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s var(--ease-out); }
+.brand-card:hover .card-brand-label { opacity: 1; transform: translateY(0); }
+.card-brand-name { font-family: var(--font-display); font-size: clamp(28px, 2.8vw, 40px); letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); line-height: 1; margin-bottom: 12px; }
+
+.card-meta { display: flex; align-items: center; justify-content: space-between; }
+.card-meta-tag { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); transition: color 0.3s; }
+.brand-card:hover .card-meta-tag { color: rgba(255,255,255,0.7); }
+
+.card-arrow { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.35s var(--ease-out); }
+.brand-card:hover .card-arrow { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(45deg); }
+.brand-card[data-brand="bmw"]:hover .card-arrow { background: #0064dc; border-color: #0064dc; }
+.brand-card[data-brand="mercedes"]:hover .card-arrow { background: #888; border-color: #888; }
+.card-number { position: absolute; top: 20px; right: 20px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.2em; color: var(--border); z-index: 4; transition: color 0.3s; }
+.brand-card:hover .card-number { color: rgba(255,255,255,0.25); }
+
+/* ============================================================
+   STATS BAR
+============================================================ */
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 80px; }
+.stat-item { padding: 40px 32px; border-right: 1px solid var(--border); position: relative; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), background 0.3s; }
+.stat-item:last-child { border-right: none; }
+.stat-item.revealed { opacity: 1; transform: translateY(0); }
+.stat-item:hover { background: rgba(255,255,255,0.02); }
+.stat-number { font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); letter-spacing: 0.04em; color: var(--white); line-height: 1; margin-bottom: 8px; }
+.stat-number span { color: var(--accent); font-size: 0.55em; vertical-align: super; }
+.stat-label { font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+/* ============================================================
+   FEATURED SECTION
+============================================================ */
+#featured { background: radial-gradient(ellipse at 80% 50%, rgba(232,0,29,0.06) 0%, transparent 60%), var(--bg); }
+.featured-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.featured-visual { position: relative; aspect-ratio: 4/3; background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.featured-visual-bg { position: absolute; inset: 0; background: radial-gradient(circle at 40% 50%, rgba(232,0,29,0.14), transparent 60%), linear-gradient(135deg, #111 0%, #0d0d0d 100%); }
+.featured-visual-text { position: relative; z-index: 2; font-family: var(--font-display); font-size: clamp(60px, 8vw, 120px); letter-spacing: 0.04em; color: rgba(255,255,255,0.04); user-select: none; text-transform: uppercase; text-align: center; line-height: 1; }
+.featured-visual-badge { position: absolute; bottom: 20px; right: 20px; z-index: 3; background: var(--accent); padding: 8px 16px; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; border-radius: 2px; }
+.featured-visual-year { position: absolute; top: 20px; left: 20px; z-index: 3; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.24em; color: var(--muted); }
+.featured-spec-list { margin-top: 36px; display: flex; flex-direction: column; gap: 0; }
+.featured-spec { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.spec-key { font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.spec-val { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.05em; color: var(--white); }
+.spec-val small { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; font-family: var(--font-body); }
+.featured-cta { margin-top: 40px; }
+
+/* ============================================================
+   FLEET GRID (شبكة كارتات السيارات)
+============================================================ */
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 5% 120px;
+}
+
+.car-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.4s;
+  cursor: pointer;
+}
+
+.car-image-wrapper, .fleet-image {
+  width: 100%;
+  height: 200px;
+  background: #0d0d0d;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.car-image-wrapper::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(232,0,29,0.2), transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+}
+
+.car-info, .fleet-card-body { padding: 30px 24px; position: relative; z-index: 2; background: linear-gradient(180deg, transparent 0%, rgba(10,10,10,0.8) 100%); }
+.car-model, .fleet-model { font-family: var(--font-display); font-size: 32px; color: var(--white); letter-spacing: 0.04em; margin-bottom: 10px; text-transform: uppercase; }
+.car-specs, .fleet-spec { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; font-size: 14px; color: var(--muted); }
+.car-spec-item { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; }
+.car-spec-item span:last-child { color: var(--white); font-weight: 500; }
+
+.car-card:hover, .fleet-card:hover { transform: translateY(-10px); border-color: rgba(232,0,29,0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 40px rgba(232,0,29,0.15); }
+.car-card:hover .car-image-wrapper::before { opacity: 1; }
+
+.btn-details, .fleet-btn { display: inline-block; width: 100%; text-align: center; padding: 12px 0; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); border: 1px solid var(--border); transition: all 0.3s; background: transparent; cursor: pointer;}
+.car-card:hover .btn-details, .fleet-card:hover .fleet-btn { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px rgba(232,0,29,0.4); }
+
+/* ============================================================
+   BRAND HERO (الصورة الخلفية لقسم العرض) - التعديل الجديد والمضبوط
+============================================================ */
+.brand-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 180px 5% 120px; /* مساحة متناسقة */
+  text-align: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2; /* النص فوق الصورة */
+}
+
+.brand-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(60px, 8vw, 100px);
+  letter-spacing: 0.05em;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.brand-hero-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.hero-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8; /* صورة واضحة */
+  filter: none; 
+}
+
+.hero-bg-image .bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.5) 70%, var(--bg) 100%);
+}
+
+/* ============================================================
+   MODAL GALLERY (نافذة عرض تفاصيل السيارات المنبثقة)
+============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(15px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out);
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 90%;
+  max-width: 900px;
+  padding: 40px;
+  position: relative;
+  transform: translateY(40px) scale(0.95);
+  transition: transform 0.4s var(--ease-out);
+}
+.modal-overlay.active .modal-box {
+  transform: translateY(0) scale(1);
+}
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 32px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.close-btn:hover {
+  color: var(--accent);
+}
+.main-image-container {
+  width: 100%;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.main-image-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+}
+.thumb-track {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.thumb-img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: all 0.3s;
+}
+.thumb-img:hover, .thumb-img.active-thumb {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.modal-details {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+#modalCarName {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+#modalCarSpecs {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer { padding: 60px 5% 40px; border-top: 1px solid var(--border); }
+.footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 60px; margin-bottom: 56px; flex-wrap: wrap; }
+.footer-brand { max-width: 300px; }
+.footer-brand .tagline { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.8; margin-top: 16px; }
+.footer-links-group h4 { font-size: 10px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.footer-links-group ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-links-group a { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+.footer-links-group a:hover { color: var(--white); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--border); }
+.footer-bottom p { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+.footer-social { display: flex; gap: 16px; }
+.social-dot { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); transition: border-color 0.25s, color 0.25s, background 0.25s; }
+.social-dot:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes floatGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, -20px) scale(1.08); }
+}
+@keyframes scrollLine {
+  0%   { top: -50%; }
+  100% { top: 150%; }
+}
+
+/* ============================================================
+   RESPONSIVE (تجاوب الموقع مع جميع الشاشات والهواتف)
+============================================================ */
+@media (max-width: 1100px) {
+  .brands-grid { grid-template-columns: repeat(2, 1fr); }
+  .brand-card  { aspect-ratio: 4/3; }
+  .stats-bar   { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .featured-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  /* إخفاء القائمة العادية وإظهار زر الموبايل */
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  
+  /* تصغير المسافات العامة */
+  section { padding: 80px 5%; }
+  .brand-hero { padding: 120px 5% 80px; }
+  
+  /* ترتيب الشبكات */
+  .brands-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .brand-card  { aspect-ratio: 3/4; }
+  .brands-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .footer-top { flex-direction: column; gap: 40px; }
+  
+  /* تضبيط النافذة المنبثقة (Modal) لتناسب شاشة الموبايل */
+  .modal-box { padding: 20px; width: 95%; max-height: 90vh; overflow-y: auto; }
+  .main-image-container { height: 200px; margin-bottom: 15px; }
+  #modalCarName { font-size: 26px; }
+  .thumb-img { width: 60px; height: 45px; }
+  .close-btn { top: 10px; right: 15px; }
+}
+
+@media (max-width: 480px) {
+  /* ترتيبات الشاشات الصغيرة جداً (الآيفون والاندرويد العادي) */
+  .brands-grid { grid-template-columns: 1fr; }
+  .brand-card  { aspect-ratio: 3/2; }
+  .stats-bar   { grid-template-columns: 1fr; }
+  .stat-item   { border-right: none; border-bottom: 1px solid var(--border); padding: 30px 20px; }
+  .hero-actions { flex-direction: column; }
+  
+  /* كارتات السيارات بالشركات */
+  .fleet-grid { gap: 20px; padding-bottom: 60px; }
+  .car-image-wrapper, .fleet-image { height: 160px; }
+}
+
+/* إخفاء الماوس الدائري المخصص في الهواتف اللمس حتى لا يسبب مشاكل */
+@media (hover: none) {
+  body { cursor: auto; }
+  #cursor-dot, #cursor-ring { display: none !important; }
+}

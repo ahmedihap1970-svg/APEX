@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW Fleet | APEX Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="brand-page" style="--brand-accent:#0094ff;--brand-accent-glow:rgba(0,148,255,.35);">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <nav id="main-nav">
+    <a href="index.html" class="nav-logo" aria-label="APEX Motors Home">
+      <div class="nav-logo-mark"><span>A</span></div>
+      <span class="nav-logo-text">APEX</span>
+    </a>
+    <ul class="nav-links" role="navigation" aria-label="Main navigation">
+      <li><a href="index.html#brands">Brands</a></li>
+      <li><a href="index.html#featured">Featured</a></li>
+      <li><a href="#">Inventory</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a href="#" class="nav-cta" role="button">Book Test Drive</a>
+    <div class="hamburger" id="hamburger" role="button" aria-label="Toggle menu" aria-expanded="false" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html#brands" class="mob-link">Brands</a>
+    <a href="index.html#featured" class="mob-link">Featured</a>
+    <a href="#" class="mob-link">Inventory</a>
+    <a href="#" class="mob-link">About</a>
+    <a href="#" class="mob-link">Contact</a>
+  </div>
+
+  <section class="brand-hero">
+    
+    <div class="hero-bg-image">
+      <img src="img/BMW M4 G82 Dark Aesthetic Poster.jpg" alt="BMW Background">
+      <div class="bg-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="section-tag">BMW PERFORMANCE COLLECTION</p>
+      <h1 class="brand-hero-title">BMW<br />M HERITAGE</h1>
+      <p class="brand-hero-sub">Precision-born machines engineered for relentless acceleration, balanced control, and iconic German performance DNA.</p>
+    </div>
+    
+  </section>
+
+    <!-- هذا هو المكان الجديد لسيارة العرض الكبيرة -->
+    <div class="hero-car-display">
+      <!-- جيب صورتك الـ PNG الشفافة وخلي اسمها هنا -->
+      <img src="" alt="BMW M3 Hero Car">
+    </div>
+  </section>
+
+  <section>
+    <p class="section-tag">Available Models</p>
+    <h2 class="section-title">Curated BMW Fleet</h2>
+    <p class="section-desc">A premium lineup from classic legend to modern M dominance.</p>
+    <div class="fleet-grid">
+      
+      <!-- كارت BMW M2 -->
+      <article class="fleet-card">
+        <div class="fleet-image">
+          <img src="img/M2.JPG" alt="BMW M2">
+        </div>
+        <div class="fleet-card-body">
+          <h3 class="fleet-model">M2</h3>
+          <p class="fleet-spec">3.0L TwinPower Turbo Inline-6 · 453 HP · RWD</p>
+         <button class="fleet-btn open-modal-btn" 
+        data-title="BMW M2" 
+        data-specs="3.0L TwinPower Turbo Inline-6 · 453 HP · RWD" 
+        data-images="img/M-1.JPG,img/M-2.JPG,img/M-3.JPG,img/M-4.JPG">
+  View Details
+</button>
+        </div>
+      </article>
+
+      <!-- كارت BMW M3 -->
+      <article class="fleet-card">
+        <div class="fleet-image">
+          <img src="img/M3.JPG" alt="BMW M3">
+        </div>
+        <div class="fleet-card-body">
+          <h3 class="fleet-model">M3</h3>
+          <p class="fleet-spec">3.0L Twin-Turbo Inline-6 · 503 HP · xDrive</p>
+          <button class="fleet-btn open-modal-btn" 
+        data-title="BMW M3" 
+        data-specs="3.0L Twin-Turbo Inline-6 · 503 HP · xDrive" 
+        data-images="img/M3-1.JPG,img/M3-2.JPG,img/M3-3.JPG,img/M3-4.JPG">
+  View Details
+</button>
+        </div>
+      </article>
+
+      <!-- كارت BMW M4 -->
+      <article class="fleet-card">
+        <div class="fleet-image">
+          <img src="img/M4.JPG" alt="BMW M4">
+        </div>
+        <div class="fleet-card-body">
+          <h3 class="fleet-model">M4</h3>
+          <p class="fleet-spec">3.0L Twin-Turbo Inline-6 · 503 HP · Coupe</p>
+          <button class="fleet-btn open-modal-btn" 
+        data-title="BMW M4" 
+        data-specs="3.0L Twin-Turbo Inline-6 · 503 HP · Coupe" 
+        data-images="img/M4-1.JPG,img/M4-2.JPG,img/M4-3.JPG,img/M4-4.JPG">
+  View Details
+</button>
+        </div>
+      </article>
+
+      <!-- كارت BMW M5 -->
+      <article class="fleet-card">
+        <div class="fleet-image">
+          <img src="img/M5.JPG" alt="BMW M5">
+        </div>
+        <div class="fleet-card-body">
+          <h3 class="fleet-model">M5</h3>
+          <p class="fleet-spec">4.4L Twin-Turbo V8 · 717 HP · AWD</p>
+           <!-- زر الـ M5 الجديد -->
+<button class="fleet-btn open-modal-btn" 
+        data-title="BMW M5" 
+        data-specs="4.4L Twin-Turbo V8 · 717 HP · AWD" 
+        data-images="img/M5-1.JPG,img/M5-2.JPG,img/M5-3.JPG,img/M5-4.JPG">
+  View Details
+</button>
+        </div>
+      </article>
+
+      <!-- كارت BMW E30 -->
+      <article class="fleet-card">
+        <div class="fleet-image">
+          <img src="img/E30.JPG" alt="BMW E30">
+        </div>
+        <div class="fleet-card-body">
+          <h3 class="fleet-model">E30</h3>
+          <p class="fleet-spec">2.3L Inline-4 Classic · Analog Handling Icon</p>
+         <button class="fleet-btn open-modal-btn" 
+        data-title="BMW E30" 
+        data-specs="2.3L Inline-4 Classic · Analog Handling Icon" 
+        data-images="img/E30-1.JPG,img/E30-2.JPG,img/E30-3.JPG,img/E30-4.JPG">
+  View Details
+</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" aria-label="APEX Motors">
+          <div class="nav-logo-mark"><span>A</span></div>
+          <span class="nav-logo-text">APEX Motors</span>
+        </a>
+        <p class="tagline">Baghdad's most prestigious automotive destination. Where performance meets elegance, every single day.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Brands</h4>
+        <ul>
+          <li><a href="bmw.html">BMW Collection</a></li>
+          <li><a href="mercedes.html">Mercedes-Benz</a></li>
+          <li><a href="dodge.html">Dodge</a></li>
+          <li><a href="ram.html">RAM Trucks</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Showroom</h4>
+        <ul>
+          <li><a href="#">Book Test Drive</a></li>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Service Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About APEX</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 APEX Motors. All rights reserved. Baghdad, Iraq.</p>
+      <div class="footer-social" aria-label="Social media links">
+        <a href="#" class="social-dot" aria-label="Instagram">In</a>
+        <a href="#" class="social-dot" aria-label="Facebook">Fb</a>
+        <a href="#" class="social-dot" aria-label="Twitter / X">X</a>
+        <a href="#" class="social-dot" aria-label="YouTube">Yt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+  <!-- نافذة عرض تفاصيل السيارة (Modal) -->
+  <div id="carModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="close-btn">&times;</button>
+      <div class="modal-content">
+        <!-- قسم الصور -->
+        <div class="modal-gallery">
+          <div class="main-image-container">
+            <img id="mainView" src="" alt="Main Car View">
+          </div>
+          <div class="thumb-track" id="thumbTrack">
+            <!-- الصور المصغرة راح تنضاف هنا تلقائياً عن طريق الجافاسكربت -->
+          </div>
+        </div>
+        <!-- قسم المعلومات -->
+        <div class="modal-details">
+          <h2 id="modalCarName">Car Name</h2>
+          <p id="modalCarSpecs">Car Specs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
